@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { birdMarkup } from "./Bird";
+import { cx } from "~/lib/cx";
 import { reducedMotion } from "~/lib/frame";
 import { ease, motion } from "~/lib/motion";
 
@@ -12,11 +13,16 @@ import { ease, motion } from "~/lib/motion";
 export function StretchText({
   before,
   accent,
+  as: Tag = "p",
+  className,
 }: {
   before: string;
   accent: string;
+  /** The element to render: a paragraph by default, or a page heading. */
+  as?: "p" | "h1";
+  className?: string;
 }) {
-  const root = useRef<HTMLParagraphElement>(null);
+  const root = useRef<HTMLParagraphElement & HTMLHeadingElement>(null);
 
   useEffect(() => {
     const el = root.current;
@@ -94,7 +100,7 @@ export function StretchText({
   }, []);
 
   return (
-    <p ref={root} className="stretch">
+    <Tag ref={root} className={cx("stretch", className)}>
       {before}{" "}
       <span className="accent">
         <span className="sr-only">{accent}</span>
@@ -104,6 +110,6 @@ export function StretchText({
           </span>
         ))}
       </span>
-    </p>
+    </Tag>
   );
 }

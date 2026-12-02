@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { onScrollFrame } from "~/lib/frame";
 import { motion } from "~/lib/motion";
@@ -9,6 +10,8 @@ import { motion } from "~/lib/motion";
  * 35% of it. Sets data-tone on <html>; every colour follows through CSS variables.
  */
 export function ToneSwitch({ heroId }: { heroId: string }) {
+  // Re-run on every page: the layout stays mounted between pages.
+  const path = usePathname();
   useEffect(() => {
     const root = document.documentElement;
     const hero = document.getElementById(heroId);
@@ -36,6 +39,6 @@ export function ToneSwitch({ heroId }: { heroId: string }) {
       cancelAnimationFrame(raf);
       clearTimeout(recheck);
     };
-  }, [heroId]);
+  }, [heroId, path]);
   return null;
 }

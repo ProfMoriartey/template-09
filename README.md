@@ -6,9 +6,10 @@ Start with **[HANDOVER.md](HANDOVER.md)**. It lists everything a client has to s
 
 ## What's in it
 
-- **One page, twelve blocks:** preloader · hero · image flash · today's bakes · services · about · how we bake · manifesto · order shelf · newsletter · reviews · footer
+- **Home page, twelve blocks:** preloader · hero · image flash · today's bakes · services · about · how we bake · manifesto · order shelf · newsletter · reviews · footer
+- **A page for every bake** (`/bakes/<slug>`): hero with price sticker · details on the bake's own colour · parallax gallery · more bakes with the swinging stamp and previous / next · order shelf · footer
 - **Placeholders that look like photos:** every image slot paints a lit still life in code until a real photo is supplied
-- **SEO:** metadata, sitemap, robots, icon
+- **SEO:** metadata per page, sitemap with every bake, robots, icon
 - Phones, keyboard, screen readers and reduced motion are all handled (see [Accessibility](#accessibility))
 
 ## Tech stack
@@ -33,6 +34,7 @@ pnpm build     # production build
 | What | File |
 |---|---|
 | Every word, number, link and image slot | `src/content/site.ts` |
+| Bakes and their pages (description, facts, ingredients, allergens, gallery) | `bakes.items` in `src/content/site.ts`; page labels in `bakePage` |
 | Colours and fonts (one block) | `src/styles/globals.css`, the `@theme static` block at the top |
 | Line art: shelf shapes, logo mark, stamp figure, bird | `src/content/shapes.ts` |
 | Hero letter outlines (built from fonts) | `src/content/glyphs.json`, built by `pnpm glyphs` |
@@ -73,11 +75,11 @@ While `scrollY` is under 35% of the hero's height, `<html data-tone="dark">`; pa
 ### Image flash (`ImageFlash.tsx`)
 Hard cuts to the next image every 2 s, only while on screen and the tab is visible.
 
-### Today's bakes (`Bakes.tsx`)
+### Today's bakes (`Bakes.tsx`, `BakeCard.tsx`, `SwingStamp.tsx`)
 - **Tint per card:** each frame finds the last card whose top is above 60% of the viewport and sets the section background to that card's `tint` (0.8 s transition). Tints listed in `darkTints` turn the section's text light.
 - **The swinging stamp:** an overlay covers the section, and inside it the stamp is `position: sticky; top: 35vh` (10 rem wide, 8 on tablet, 6 on phone). Scroll progress through the section is `e = (vh − top) / (height + vh)`. The stamp moves to `sin(9e) × 0.6 × its width` (about ±96 px) and the wheat figure turns to `420e − 20` degrees. Each frame eases 15% of the way there. The ring text is an SVG `textPath` from `bakes.stamp`.
 - **Typewriter:** erases at 60 ms a letter, types at 90 ms, holds for 1.8 s, and gives each word its own colour. Screen readers get the full sentence once.
-- **Card hover:** the arrow shoots out and comes back in 650 ms.
+- **Card hover:** the arrow shoots out and comes back in 650 ms. Each card opens the bake's own page.
 - Cards sit on a 12-column grid with uneven offsets. On tablets they form two staggered columns, on phones one.
 
 ### Services (`Services.tsx`)
@@ -108,6 +110,16 @@ One review at a time. It loops by showing a copy of the first review after the l
 
 ### Footer: falling words (`FallingWords.tsx`)
 The sentence holds still so it can be read. When its top passes 30% of the screen, or you rest at the bottom of the page for 2.5 s, Matter.js loads (only then) and each word becomes a body. Words fall with gravity 1.4, released 24 ms apart, bottom line first, and pile on the divider and the button. You can drag them. Scrolling away removes the simulation and puts the sentence back.
+
+### Bake pages (`src/app/bakes/[slug]/page.tsx`, `BakePage.tsx`)
+One static page per entry in `bakes.items`, built at deploy time (`generateStaticParams`); any other address is a 404. Each page has its own title, description and canonical link, and is listed in the sitemap. Home cards link here with client-side navigation.
+- **Hero:** dark like the home hero (`id="top"`), so the same tone switch flips the page light as you scroll. The bake's name is the `h1`; its last word stretches on hover with the bird run (`StretchText as="h1"`). A rotated price sticker sits on the photo.
+- **Details:** the band takes the bake's `tint`; dark tints switch the text to light (`src/lib/tones.ts`). Description, a facts list (`<dl>`), ingredients and allergens.
+- **Gallery:** the two `gallery` images, offset, each with the same parallax as the about photo (`Parallax.tsx`).
+- **More bakes:** the next `bakePage.moreCount` bakes on a small scrapbook, with the swinging stamp (`SwingStamp.tsx`, shared with the home page), then previous / next links that wrap around.
+- **Order shelf and footer** as on the home page, so "order ahead" and "visit" work from every page.
+
+The layout stays mounted between pages, so the tone switch and the fade-ins re-run on every route change.
 
 ### Small details
 - **Cursor** (`Cursor.tsx`): a dot that blends with what is under it and swells over anything clickable. Mouse only.

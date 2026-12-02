@@ -47,6 +47,25 @@ export type Shape =
 
 export type Link = { label: string; href: string };
 
+/** A featured bake. Each one gets its own page at /bakes/<slug>. */
+export type Bake = {
+  /** Lowercase words joined by hyphens; becomes the page address. */
+  slug: string;
+  name: string;
+  category: string;
+  price: string;
+  /** Background colour of its section on the home page and its page. */
+  tint: Tone;
+  image: ImageSlot;
+  /** One line under the name. */
+  summary: string;
+  description: string;
+  facts: { label: string; value: string }[];
+  ingredients: string;
+  allergens: string;
+  gallery: ImageSlot[];
+};
+
 export const site = {
   brand: {
     name: "VidaKai Bakery",
@@ -60,9 +79,9 @@ export const site = {
 
   nav: {
     links: [
-      { label: "bakes", href: "#bakes" },
-      { label: "services", href: "#services" },
-      { label: "about", href: "#about" },
+      { label: "bakes", href: "/#bakes" },
+      { label: "services", href: "/#services" },
+      { label: "about", href: "/#about" },
       { label: "visit", href: "#visit" },
     ] satisfies Link[],
     cta: { label: "order ahead", href: "#order" } satisfies Link,
@@ -155,98 +174,260 @@ export const site = {
     darkTints: ["cocoa"] satisfies Tone[],
     items: [
       {
+        slug: "country-sourdough",
         name: "Country sourdough",
         category: "bread",
         price: "£6.50",
-        href: "#order",
         tint: "butter",
         image: {
           alt: "A round sourdough loaf with a deep ear",
           art: "boule",
           backdrop: "flour",
         },
+        summary:
+          "Our everyday loaf: crackling crust, open crumb, a gentle sour finish.",
+        description:
+          "Heritage wheat with a little wholemeal rye, a starter we have fed every day since 2014, and two days of slow cold fermentation. Baked dark on the stone deck so the crust shatters and the crumb stays glossy and open. It keeps well and makes the best toast you will have this week.",
+        facts: [
+          { label: "weight", value: "900 g" },
+          { label: "fermentation", value: "48 hours" },
+          { label: "keeps", value: "4 days, cut side down" },
+          { label: "baked", value: "every morning" },
+        ],
+        ingredients:
+          "Wheat flour (heritage blend), water, wholemeal rye flour, sea salt, natural sourdough starter.",
+        allergens:
+          "Contains wheat and rye (gluten). Baked in a kitchen that handles nuts, sesame, milk and eggs.",
+        gallery: [
+          {
+            alt: "The open crumb of a sliced sourdough",
+            art: "bench",
+            backdrop: "rye",
+          },
+          {
+            alt: "Sourdough loaves on the morning shelf",
+            art: "shelf",
+            backdrop: "butter",
+          },
+        ],
       },
       {
+        slug: "butter-croissant",
         name: "Butter croissant",
         category: "pastry",
         price: "£3.20",
-        href: "#order",
         tint: "butter",
         image: {
           alt: "A glossy croissant on a plate",
           art: "croissant",
           backdrop: "apricot",
         },
+        summary: "Three days, 81 layers and one farm's cultured butter.",
+        description:
+          "We laminate by hand at 14 °C, fold three times and rest the dough overnight between each turn. The result is a honeycomb inside, a shell that flakes onto your shirt, and a deep caramel colour from a long bake. Best before noon, still better than most at four.",
+        facts: [
+          { label: "layers", value: "81" },
+          { label: "butter", value: "82% fat, cultured" },
+          { label: "making", value: "3 days" },
+          { label: "best", value: "same day" },
+        ],
+        ingredients:
+          "Wheat flour, cultured butter (milk), water, sugar, whole milk, fresh yeast, sea salt, egg wash.",
+        allergens: "Contains wheat (gluten), milk and egg.",
+        gallery: [
+          {
+            alt: "Croissant dough being rolled",
+            art: "bench",
+            backdrop: "apricot",
+          },
+          {
+            alt: "A tray of croissants out of the oven",
+            art: "oven",
+            backdrop: "night",
+          },
+        ],
       },
       {
+        slug: "morning-baguette",
         name: "Morning baguette",
         category: "bread",
         price: "£3.40",
-        href: "#order",
         tint: "cocoa",
         image: {
           alt: "A baguette with open scores",
           art: "baguette",
           backdrop: "rye",
         },
+        summary: "Thin, crisp, and out of the oven three times a day.",
+        description:
+          "A long, slow poolish gives this baguette its creamy crumb and sweet, nutty crust. We shape every one by hand and score five cuts so it opens evenly in the steam. Buy it warm, tear the end off on the walk home; we will not tell.",
+        facts: [
+          { label: "length", value: "60 cm" },
+          { label: "poolish", value: "16 hours" },
+          { label: "batches", value: "7 am, 10 am, 1 pm" },
+          { label: "keeps", value: "the day" },
+        ],
+        ingredients: "Wheat flour (T65), water, sea salt, fresh yeast.",
+        allergens: "Contains wheat (gluten).",
+        gallery: [
+          { alt: "Baguettes cooling in a rack", art: "shelf", backdrop: "rye" },
+          { alt: "The baking deck at dawn", art: "oven", backdrop: "night" },
+        ],
       },
       {
+        slug: "cardamom-knot",
         name: "Cardamom knot",
         category: "pastry",
         price: "£3.60",
-        href: "#order",
         tint: "cocoa",
         image: {
           alt: "A cardamom bun dusted with pearl sugar",
           art: "bun",
           backdrop: "butter",
         },
+        summary: "Soft, sticky and loud with freshly ground cardamom.",
+        description:
+          "A rich brioche-style dough rolled with brown butter, sugar and cardamom we grind ourselves each morning, then twisted into a knot and finished with syrup and pearl sugar. These sell out first on Saturdays, so order ahead if you are coming after ten.",
+        facts: [
+          { label: "spice", value: "green cardamom, ground daily" },
+          { label: "glaze", value: "light syrup, pearl sugar" },
+          { label: "sells out", value: "by 11 am at weekends" },
+          { label: "best", value: "warm, same day" },
+        ],
+        ingredients:
+          "Wheat flour, butter (milk), whole milk, sugar, eggs, cardamom, fresh yeast, sea salt, pearl sugar.",
+        allergens: "Contains wheat (gluten), milk and egg.",
+        gallery: [
+          {
+            alt: "Knots proving on a floured tray",
+            art: "bench",
+            backdrop: "cocoa",
+          },
+          {
+            alt: "A cardamom knot pulled apart",
+            art: "bun",
+            backdrop: "apricot",
+          },
+        ],
       },
       {
+        slug: "lemon-tart",
         name: "Lemon tart",
         category: "patisserie",
         price: "£4.80",
-        href: "#order",
         tint: "pistachio",
         image: {
           alt: "A lemon tart with a shiny top",
           art: "tart",
           backdrop: "raspberry",
         },
+        summary: "Sharp, silky curd in a sweet butter crust.",
+        description:
+          "Unwaxed lemons, zest and juice, cooked gently into a curd that sets just firm enough to slice. The pastry is blind-baked until golden so it stays crisp, and we glaze the top just before the tart goes into the cabinet. Also made whole, for eight, with a day's notice.",
+        facts: [
+          { label: "size", value: "individual, or whole for 8" },
+          { label: "whole tart", value: "£32, one day's notice" },
+          { label: "keeps", value: "2 days, chilled" },
+          { label: "serve", value: "cool, not cold" },
+        ],
+        ingredients:
+          "Lemons, eggs, sugar, butter (milk), wheat flour, ground almonds, icing sugar, sea salt.",
+        allergens: "Contains wheat (gluten), egg, milk and almonds (nuts).",
+        gallery: [
+          { alt: "A slice of lemon tart", art: "tart", backdrop: "pistachio" },
+          {
+            alt: "Tart cases cooling on the bench",
+            art: "bench",
+            backdrop: "raspberry",
+          },
+        ],
       },
       {
+        slug: "brown-butter-cake",
         name: "Brown butter cake",
         category: "cakes",
         price: "from £38",
-        href: "#order",
         tint: "pistachio",
         image: {
           alt: "A layer cake topped with a raspberry",
           art: "cake",
           backdrop: "pistachio",
         },
+        summary:
+          "Our celebration cake: nutty sponge, vanilla cream, fresh raspberries.",
+        description:
+          "Three layers of brown butter sponge, a light vanilla cream and raspberries from the market, finished semi-naked so you can see what you are getting. It is the cake most people order for birthdays, and the one we make for our own.",
+        facts: [
+          { label: "6 inch", value: "serves 8–10, £38" },
+          { label: "8 inch", value: "serves 14–18, £56" },
+          { label: "notice", value: "2 weeks" },
+          { label: "message", value: "free, piped by hand" },
+        ],
+        ingredients:
+          "Butter (milk), sugar, eggs, wheat flour, double cream (milk), raspberries, vanilla, baking powder, sea salt.",
+        allergens: "Contains wheat (gluten), milk and egg.",
+        gallery: [
+          { alt: "A slice of layer cake", art: "cake", backdrop: "raspberry" },
+          {
+            alt: "Cake layers on the bench",
+            art: "bench",
+            backdrop: "pistachio",
+          },
+        ],
       },
       {
+        slug: "fig-walnut-loaf",
         name: "Fig & walnut loaf",
         category: "bread",
         price: "£7.20",
-        href: "#order",
         tint: "pistachio",
         image: {
           alt: "A dark fig and walnut loaf",
           art: "boule",
           backdrop: "cocoa",
         },
+        summary: "Dark rye, soft figs and toasted walnuts. Made for cheese.",
+        description:
+          "Our sourdough dough with more rye, folded with dried figs soaked in tea and walnuts we toast in the oven before the bread goes in. Dense, sweet and earthy, it is the loaf restaurants order for their cheese boards. Slice thin.",
+        facts: [
+          { label: "weight", value: "800 g" },
+          { label: "fruit & nuts", value: "30% of the dough" },
+          { label: "keeps", value: "6 days" },
+          { label: "baked", value: "Thursday to Sunday" },
+        ],
+        ingredients:
+          "Wheat flour, rye flour, water, dried figs, walnuts, black tea, sea salt, natural sourdough starter.",
+        allergens: "Contains wheat and rye (gluten) and walnuts (nuts).",
+        gallery: [
+          {
+            alt: "Sliced fig and walnut loaf",
+            art: "bench",
+            backdrop: "cocoa",
+          },
+          { alt: "Dark loaves on the shelf", art: "shelf", backdrop: "rye" },
+        ],
       },
-    ] satisfies {
-      name: string;
-      category: string;
-      price: string;
-      href: string;
-      tint: Tone;
-      image: ImageSlot;
-    }[],
+    ] satisfies Bake[],
     more: { label: "see the full menu", href: "#order" } satisfies Link,
+  },
+
+  // Labels on each bake's own page (/bakes/<slug>).
+  bakePage: {
+    back: "all bakes",
+    backHref: "/#bakes",
+    priceLabel: "price",
+    detailsEyebrow: "the details",
+    ingredientsLabel: "ingredients",
+    allergensLabel: "allergens",
+    order: { label: "order ahead", href: "#order" } satisfies Link,
+    galleryLabel: "from the bakery",
+    moreEyebrow: "also from the oven",
+    moreHeadingBefore: "while you're",
+    moreHeadingAccent: "here.",
+    // How many other bakes to suggest.
+    moreCount: 3,
+    previous: "previous",
+    next: "next",
   },
 
   services: {
@@ -462,11 +643,11 @@ export const site = {
     accentWords: ["two", "days", "noon"],
     cta: { label: "order ahead", href: "#order" } satisfies Link,
     links: [
-      { label: "bakes", href: "#bakes" },
-      { label: "services", href: "#services" },
-      { label: "about", href: "#about" },
-      { label: "classes", href: "#services" },
-      { label: "newsletter", href: "#newsletter" },
+      { label: "bakes", href: "/#bakes" },
+      { label: "services", href: "/#services" },
+      { label: "about", href: "/#about" },
+      { label: "classes", href: "/#services" },
+      { label: "newsletter", href: "/#newsletter" },
       { label: "visit", href: "#visit" },
     ] satisfies Link[],
     visit: {

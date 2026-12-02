@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Mark } from "./Logo";
 import { site } from "~/content/site";
@@ -39,10 +40,10 @@ export function Nav() {
       <a className="skip" href="#main">
         {nav.skipLabel}
       </a>
-      <a className="nav-logo tile" href="#top" aria-label={brand.name}>
+      <Link className="nav-logo tile" href="/" aria-label={brand.name}>
         <Mark className="nav-mark" />
         <span className="nav-name">{brand.short}</span>
-      </a>
+      </Link>
       <nav className="nav-right" aria-label="Main">
         <ul className={cx("nav-links", open && "is-open")} id="nav-links">
           {nav.links.map((l) => (

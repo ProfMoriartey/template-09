@@ -29,7 +29,8 @@ Each slot is `{ src?, alt, art, backdrop }` in `site.ts`. Add `src: "/photos/nam
 | Where | Count | Shape to shoot |
 |---|---|---|
 | `flash.images` (full-width cuts) | 4 | landscape, at least 2400 × 1350 |
-| `bakes.items[].image` | 7 | slots 1, 4, 7 at 4:3 · slots 2, 3, 6 at 4:5 · slot 5 square |
+| `bakes.items[].image` | 7 | slots 1, 4, 7 at 4:3 · slots 2, 3, 6 at 4:5 · slot 5 square (also the 4:5 hero of each bake's page, so keep the subject centred) |
+| `bakes.items[].gallery` (bake pages) | 2 per bake, 14 in all | first 4:3, second 4:5 (shown 15% larger for the parallax) |
 | `about.heading.images` (between words) | 2 | small landscape crops, 2:1 |
 | `about.image` | 1 | 4:3 (it's shown 15% larger for the parallax, so leave margin) |
 | `reviews.items[].image` | 4 | portrait 4:5 |
@@ -40,6 +41,8 @@ Each slot is `{ src?, alt, art, backdrop }` in `site.ts`. Add `src: "/photos/nam
 
 ### Real figures and copy
 - [ ] **Prices** in `bakes.items[].price` are invented.
+- [ ] **Bake pages:** every bake's `summary`, `description`, `facts`, `ingredients` and `allergens` are invented. **Allergens must come from the client's own recipes**; never publish the sample lists. Each `slug` becomes the page address (`/bakes/<slug>`): lowercase words joined by hyphens, and change it before launch, not after.
+- [ ] Adding or removing a bake: edit `bakes.items`. The home grid has seven slots with set offsets (`.spot-1` to `.spot-7` in `globals.css`); with more or fewer bakes, adjust those rules.
 - [ ] **"Since 2014"**, **"eleven bakers"**, **"81 layers"**, **"250 °C"**, **"48-hour dough"**, **"ten miles away"** and similar facts in `about`, `rules`, `manifesto` and the stamp text are invented. Replace each with the client's real numbers or remove it.
 - [ ] **Stockists** (`hero.stockists`) are invented names. Use real stockists with their permission, or remove the marquee.
 - [ ] **Reviews** are invented. Replace them with real ones quoted with permission, or delete the section from `src/app/page.tsx`.

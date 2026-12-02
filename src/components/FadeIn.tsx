@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { reducedMotion } from "~/lib/frame";
 import { ease, motion } from "~/lib/motion";
@@ -10,6 +11,8 @@ import { ease, motion } from "~/lib/motion";
  * load is left alone.
  */
 export function FadeIn() {
+  // Re-run on every page: the layout stays mounted between pages.
+  const path = usePathname();
   useEffect(() => {
     if (reducedMotion()) return;
     const m = motion.reveal;
@@ -61,6 +64,6 @@ export function FadeIn() {
       cancelAnimationFrame(raf);
       waiting.forEach((el) => (el.style.opacity = ""));
     };
-  }, []);
+  }, [path]);
   return null;
 }

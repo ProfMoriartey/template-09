@@ -454,6 +454,8 @@ html[data-preload] .preloader {
 }
 .stretch .accent {
   font-size: 1.2em;
+  /* letters are separate spans; keep the word together when it wraps */
+  white-space: nowrap;
 }
 .stretch-letter {
   display: inline-block;
@@ -1682,6 +1684,295 @@ html[data-preload] .preloader {
   }
   .footer-big {
     justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Bake pages (/bakes/<slug>)
+   ========================================================================== */
+.bake-hero {
+  display: grid;
+  align-content: start;
+  gap: 2.5rem;
+  min-height: 100svh;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fg-muted);
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--fg);
+}
+.crumbs-back {
+  transform: rotate(180deg);
+}
+.bake-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem 4rem;
+  align-items: end;
+}
+.bake-hero-text {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+}
+.bake-title.stretch {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.bake-title .accent {
+  font-size: 1.05em;
+  letter-spacing: -0.01em;
+}
+.bake-hero-text .lead {
+  max-width: 28rem;
+}
+.bake-buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2rem;
+}
+.bake-buy p {
+  display: grid;
+  gap: 0.2rem;
+}
+.bake-buy .eyebrow {
+  color: var(--fg-muted);
+}
+.bake-price {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.bake-hero-image {
+  position: relative;
+}
+.bake-hero-image .slot {
+  aspect-ratio: 4 / 5;
+  border-radius: 0.3rem;
+}
+.price-sticker {
+  position: absolute;
+  top: -1.5rem;
+  right: -1rem;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-oven);
+  color: var(--color-flour);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  rotate: -10deg;
+}
+.bake-details {
+  padding-block: 6rem;
+  color: var(--color-ink);
+}
+.bake-details.is-inverse {
+  color: var(--color-flour);
+}
+.bake-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem 5rem;
+}
+.bake-desc {
+  display: grid;
+  gap: 1.25rem;
+  grid-row: span 2;
+  align-content: start;
+}
+.bake-desc-text {
+  max-width: 40rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem;
+  align-content: start;
+}
+.facts div {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid currentColor;
+}
+.facts dt {
+  opacity: 0.75;
+}
+.facts dd {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+.bake-notes {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+.bake-notes .eyebrow {
+  opacity: 0.75;
+}
+.bake-notes p + .eyebrow {
+  margin-top: 1rem;
+}
+.bake-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: 6rem 2rem;
+}
+.parallax {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+.parallax .slot {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.15);
+  will-change: transform;
+}
+.gallery-1 {
+  grid-column: 1 / 8;
+  aspect-ratio: 4 / 3;
+}
+.gallery-2 {
+  grid-column: 9 / 13;
+  aspect-ratio: 4 / 5;
+  margin-top: 8rem;
+}
+.more-bakes {
+  position: relative;
+  isolation: isolate;
+  padding-block: 5rem 6rem;
+}
+.more-inner {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 3rem;
+  margin-top: 3rem;
+  align-items: start;
+}
+.more-1 {
+  grid-column: 1 / 5;
+}
+.more-2 {
+  grid-column: 5 / 9;
+  margin-top: 6rem;
+}
+.more-3 {
+  grid-column: 9 / 13;
+  margin-top: 2rem;
+}
+.more-grid .card-image {
+  aspect-ratio: 4 / 5;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+.pager-link > span {
+  display: grid;
+  gap: 0.15rem;
+}
+.pager-link.is-next {
+  text-align: right;
+}
+.pager-link .eyebrow {
+  color: var(--fg-muted);
+}
+.pager-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+.pager-link:hover .pager-name {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.pager-prev {
+  transform: rotate(180deg);
+}
+@media (max-width: 991px) {
+  .bake-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .bake-desc {
+    grid-row: auto;
+  }
+}
+@media (max-width: 767px) {
+  .bake-hero {
+    padding-top: 5rem;
+  }
+  .bake-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .price-sticker {
+    width: 5rem;
+    font-size: 1rem;
+    top: -1rem;
+    right: -0.25rem;
+  }
+  .gallery-1,
+  .gallery-2 {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .more-grid > li {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .pager {
+    padding-bottom: 3.5rem;
+  }
+  .pager-name {
+    font-size: 1.05rem;
   }
 }
 
